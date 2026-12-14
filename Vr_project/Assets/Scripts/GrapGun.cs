@@ -28,4 +28,14 @@ public class GrapGun : MonoBehaviour
     {
         _isSelected = !_isSelected;
     }
+
+    public void ParringEnter()
+    {
+        
+    }
+
+    public void ParringExit()
+    {
+
+    }
 }
