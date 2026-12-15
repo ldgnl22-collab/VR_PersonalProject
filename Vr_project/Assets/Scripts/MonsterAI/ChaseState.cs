@@ -21,6 +21,11 @@ public class ChaseState : IState
             Debug.Log($"Attack");
             _monster.StateMachine.ChangeState(_monster.AttackState);
         }
+        else if (_monster.PlayerDistance() > 6f)
+        {
+            Debug.Log($"Return");
+            _monster.StateMachine.ChangeState(_monster.ReturnState);
+        }
 
         Run();
     }

@@ -21,6 +21,11 @@ public class ReturnState : IState
             Debug.Log($"Idle");
             _monster.StateMachine.ChangeState(_monster.IdleState);
         }
+        else if (_monster.PlayerDistance() > 2f && _monster.PlayerDistance() <= 6f)
+        {
+            Debug.Log($"Chase");
+            _monster.StateMachine.ChangeState(_monster.ChaseState);
+        }
 
         Return();
     }
@@ -35,7 +40,7 @@ public class ReturnState : IState
         
         _monster.transform.position += dir.normalized * 2f * Time.deltaTime;
         
-        Quaternion rot = Quaternion.LookRotation(_monster.PlayerDirection());
+        Quaternion rot = Quaternion.LookRotation(dir);
         _monster.transform.rotation = Quaternion.Slerp(_monster.transform.rotation, rot, 0.5f);
     }
 }

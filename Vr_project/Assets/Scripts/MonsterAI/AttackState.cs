@@ -39,7 +39,11 @@ public class AttackState : IState
         if (_elapsedTime >= 1.2f)
         {
             Debug.Log("공격");
+            _monster._stateType = StateType.Attack;
             _elapsedTime = 0f;
         }
+        
+        Quaternion rot = Quaternion.LookRotation(_monster.PlayerDirection());
+        _monster.transform.rotation = Quaternion.Slerp(_monster.transform.rotation, rot, 0.5f);
     }
 }

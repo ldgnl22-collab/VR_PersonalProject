@@ -7,10 +7,12 @@ public class GrapWeapon : MonoBehaviour
     [SerializeField] private bool _isGrabed;
     [SerializeField] private bool _isFocus;
     [SerializeField] private bool _isParringState;
+    [SerializeField] private bool _isAttack;
     
     private Rigidbody _rb;
     
-    public bool IsGrabed => _isGrabed;
+    public bool IsParraing => _isParringState;
+    public bool IsAttack => _isAttack;
 
     private void Awake()
     {
@@ -19,8 +21,21 @@ public class GrapWeapon : MonoBehaviour
     
     private void Update()
     {
+        AttackChecker();
         GrabChecker();
         ParringChecker();
+    }
+
+    private void AttackChecker()
+    {
+        if (_rb.linearVelocity.magnitude >= 1f && _isGrabed)
+        {
+            _isAttack = true;
+        }
+        else
+        {
+            _isAttack = false;
+        }
     }
 
     private void GrabChecker()

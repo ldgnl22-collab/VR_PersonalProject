@@ -12,8 +12,12 @@ public class Monster : MonoBehaviour
     private Transform _playerTr;
     private Animator _animator;
     [field: SerializeField] public StateType _stateType { get; set; }
+
+    [SerializeField] private GrapWeapon _playerWeapon;
     
     private Vector3 _startPos;
+    
+    [SerializeField] private int _hp = 500;
 
     private void Awake()
     {
@@ -23,9 +27,33 @@ public class Monster : MonoBehaviour
 
     private void Update()
     {
+        CheckParring();
+        
         StateMachine.UpdateState();
 
         ChangeAnim(_stateType);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.GetComponent<GrapWeapon>())
+        {
+            TakeDamage(20);
+        }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        _stateType = StateType.Damaged;
+        _hp -= damage;
+    }
+
+    private void CheckParring()
+    {
+        if (_playerWeapon.IsParraing)
+        {
+            _stateType = StateType.Parring;
+        }
     }
 
     private void ChangeAnim(StateType stateType)
