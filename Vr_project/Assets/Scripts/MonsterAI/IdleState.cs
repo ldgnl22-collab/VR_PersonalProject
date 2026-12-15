@@ -11,16 +11,19 @@ public class IdleState : IState
     
     public void EnterState()
     {
-        Debug.Log($"MonsterAI Idle Enter State");
+        _monster._stateType = StateType.Idle;
     }
     
     public void UpdateState()
     {
-        
+        if (_monster.PlayerDistance() > 2f && _monster.PlayerDistance() <= 6f)
+        {
+            Debug.Log($"Chase");
+            _monster.StateMachine.ChangeState(_monster.ChaseState);
+        }
     }
 
     public void ExitState()
     {
-        Debug.Log($"MonsterAI Idle Exit State");
     }
 }

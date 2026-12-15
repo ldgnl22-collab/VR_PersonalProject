@@ -9,12 +9,7 @@ public class StateMachine : MonoBehaviour
         ChangeState(state);
     }
 
-    private void Update()
-    {
-        UpdateState();
-    }
-
-    private void UpdateState()
+    public void UpdateState()
     {
         if (currentState != null)
         {
